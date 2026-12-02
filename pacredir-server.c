@@ -149,6 +149,24 @@ static enum MHD_Result ahc_echo(void * cls,
 	/* initialize struct timeval */
 	gettimeofday(&tv, NULL);
 
+	/* unexpected method */
+	if (strcmp(method, "GET") != 0 && strcmp(method, "HEAD") != 0)
+		return MHD_NO;
+
+	/* The first time only the headers are valid,
+	 * do not respond in the first round... */
+	if (&dummy != *ptr) {
+		*ptr = &dummy;
+		return MHD_YES;
+	}
+
+	/* upload data in a GET!? */
+	if (*upload_data_size != 0)
+		return MHD_NO;
+
+	/* clear context pointer */
+	*ptr = NULL;
+
 	/* give status page */
 	if (strcmp(uri, "/") == 0) {
 		http_code = MHD_HTTP_OK;
@@ -181,24 +199,6 @@ static enum MHD_Result ahc_echo(void * cls,
 	basename = uri;
 	while (strstr(basename, "/") != NULL)
 		basename = strstr(basename, "/") + 1;
-
-	/* unexpected method */
-	if (strcmp(method, "GET") != 0 && strcmp(method, "HEAD") != 0)
-		return MHD_NO;
-
-	/* The first time only the headers are valid,
-	 * do not respond in the first round... */
-	if (&dummy != *ptr) {
-		*ptr = &dummy;
-		return MHD_YES;
-	}
-
-	/* upload data in a GET!? */
-	if (*upload_data_size != 0)
-		return MHD_NO;
-
-	/* clear context pointer */
-	*ptr = NULL;
 
 	/* always return 'Not Found' for proxied requests */
 	if (MHD_lookup_connection_value(connection, MHD_HEADER_KIND, MHD_HTTP_HEADER_FORWARDED) != NULL ||
