@@ -46,7 +46,7 @@ static char * status_page(void) {
 	struct hosts * hosts_ptr = hosts;
 	char *page = NULL, *overall = CIRCLE_BLUE;
 	char hostname[HOST_NAME_MAX];
-	char savings[HUMAN_REABLE_MAX];
+	char savings[HUMAN_READABLE_MAX];
 	struct timeval tv;
 
 	/* initialize struct timeval */
@@ -138,7 +138,7 @@ static enum MHD_Result ahc_echo(void * cls,
 	static_file * file = NULL;
 	const char * basename;
 	struct timeval tv;
-	char savings[HUMAN_REABLE_MAX];
+	char savings[HUMAN_READABLE_MAX];
 
 	struct tm tm;
 	const char * if_modified_since = NULL;

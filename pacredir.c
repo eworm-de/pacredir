@@ -134,7 +134,7 @@ static void dump_state(void) {
 	struct interfaces * interfaces_ptr = interfaces;
 	struct hosts * hosts_ptr = hosts;
 	struct timeval tv;
-	char savings[HUMAN_REABLE_MAX];
+	char savings[HUMAN_READABLE_MAX];
 
 	/* initialize struct timeval */
 	gettimeofday(&tv, NULL);

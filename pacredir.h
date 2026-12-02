@@ -67,7 +67,7 @@
 #define SD_RESOLVED_NO_SYNTHESIZE	(UINT64_C(1) << 11)
 #define SD_RESOLVED_NO_ZONE		(UINT64_C(1) << 13)
 
-#define	HUMAN_REABLE_MAX	32
+#define HUMAN_READABLE_MAX	32
 
 #define PROGNAME	"pacredir"
 
