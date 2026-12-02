@@ -23,10 +23,10 @@
 #define PAGE307 \
 	"<html><head><title>307 temporary redirect</title>" \
 	"</head><body>307 temporary redirect: " \
-	"<a href=\"%s\">%s</a></body></html>"
+	"<a href=\"%s\">%s</a></body></html>\n"
 #define PAGE404 \
 	"<html><head><title>404 Not Found</title>" \
-	"</head><body>404 Not Found: %s</body></html>"
+	"</head><body>404 Not Found: %s</body></html>\n"
 
 /* status page */
 #define CIRCLE_GREEN	"&#x1F7E2;"
@@ -103,6 +103,6 @@
 #define STATUS_FOOT \
 	"<p class=\"foot\">" PROGNAME " v" VERSION " (built: " __DATE__ ", " __TIME__ ")<br>" \
 	"Copyright &copy; 2013-2026 Christian Hesse &lt;mail@eworm.de&gt;</p>" \
-	"</body></html>"
+	"</body></html>\n"
 
 #endif /* _HTML_H */
