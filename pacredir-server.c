@@ -137,7 +137,6 @@ static enum MHD_Result ahc_echo(void * cls,
 	char * page = NULL;
 	static_file * file = NULL;
 	const char * basename;
-	struct timeval tv;
 	char savings[HUMAN_READABLE_MAX];
 
 	struct tm tm;
@@ -145,9 +144,6 @@ static enum MHD_Result ahc_echo(void * cls,
 	time_t last_modified = 0;
 	uint8_t dbfile = 0;
 	long http_code = MHD_HTTP_NOT_FOUND;
-
-	/* initialize struct timeval */
-	gettimeofday(&tv, NULL);
 
 	/* unexpected method */
 	if (strcmp(method, "GET") != 0 && strcmp(method, "HEAD") != 0)
