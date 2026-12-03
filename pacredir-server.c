@@ -202,8 +202,11 @@ static enum MHD_Result ahc_echo(void * cls,
 
 	/* always return 'Not Found' for proxied requests */
 	if (MHD_lookup_connection_value(connection, MHD_HEADER_KIND, MHD_HTTP_HEADER_FORWARDED) != NULL ||
-	    MHD_lookup_connection_value(connection, MHD_HEADER_KIND, "X-Forwarded-For") != NULL)
+	    MHD_lookup_connection_value(connection, MHD_HEADER_KIND, "X-Forwarded-For") != NULL) {
+		write_log(1, LOG_WARNING, "Request for '%s' received via proxy, "
+			"not checking but sending 'Not Found'.", basename);
 		goto response;
+	}
 
 	/* process db file request (*.db and *.files) */
 	if ((strlen(basename) > 3 && strcmp(basename + strlen(basename) - 3, ".db") == 0) ||
