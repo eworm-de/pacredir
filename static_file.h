@@ -20,6 +20,7 @@
 #define _STATIC_FILE_H
 
 #define MIME_CSS "text/css"
+#define MIME_JS  "text/javascript"
 #define MIME_PNG "image/png"
 
 typedef struct {
