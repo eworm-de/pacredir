@@ -9,5 +9,6 @@ pacredir
 pacredir-*.tar.xz
 pacredir-*.tar.xz.asc
 pacserve-announce
+script.h
 style.h
 version.h

@@ -37,7 +37,7 @@ HTML		= $(MARKDOWN:.md=.html)
 
 all: pacredir $(HELPERS) $(HTML)
 
-pacredir: pacredir.c pacredir-hosts.c pacredir-interfaces.c pacredir-request.c pacredir-server.c pacredir.h config.h favicon.h html.h style.h version.h
+pacredir: pacredir.c pacredir-hosts.c pacredir-interfaces.c pacredir-request.c pacredir-server.c pacredir.h config.h favicon.h html.h script.h style.h version.h
 	$(CC) $< $(CFLAGS) $(CFLAGS_EXTRA) $(LDFLAGS) -o $@
 
 pacserve-announce: pacserve-announce.c pacserve-announce.h config.h version.h
@@ -56,6 +56,9 @@ favicon.png: logo.svg Makefile
 	resvg --width=32 --height=32 $< -c | oxipng - > $@
 
 favicon.h: favicon.png static_file.h contrib/static_file.sh
+	contrib/static_file.sh $< > $@
+
+script.h: script.js static_file.h contrib/static_file.sh
 	contrib/static_file.sh $< > $@
 
 style.h: style.css static_file.h contrib/static_file.sh
@@ -99,7 +102,7 @@ install-avahi: compat/pacserve-announce-avahi
 	$(INSTALL) -D -m0644 compat/02-pacredir-avahi-MulticastDNS-resolve.conf $(DESTDIR)/etc/systemd/resolved.conf.d/02-pacredir-avahi-MulticastDNS-resolve.conf
 
 clean:
-	$(RM) -f *.o *~ pacredir $(HELPERS) $(HTML) favicon.png favicon.h style.h version.h
+	$(RM) -f *.o *~ pacredir $(HELPERS) $(HTML) favicon.png favicon.h script.h style.h version.h
 
 distclean:
 	$(RM) -f *.o *~ pacredir $(HELPERS) $(HTML) version.h config.h

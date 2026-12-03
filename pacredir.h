@@ -55,6 +55,7 @@
 #include "version.h"
 #include "html.h"
 #include "favicon.h"
+#include "script.h"
 #include "style.h"
 
 #define DNS_CLASS_IN 1U
