@@ -44,7 +44,7 @@
 	"<link rel=\"stylesheet\" type=\"text/css\" media=\"all\" href=\"style.css\">" \
 	"<link rel=\"icon\" href=\"favicon.png\" type=\"image/png\">" \
 	"</head>" \
-	"<body onload=\"setTimeout(function() { document.getElementById('stale').style.display = 'block'; }, 60000);\">" \
+	"<body onload=\"setTimeout(function() { document.getElementById('stale').style.display = 'block'; location.reload(); }, 60000);\">" \
 	"<h1>pacredir status</h1>" \
 	"<p>This is <code>pacredir</code> version <i>" VERSION "</i> running on <i>%s</i>.</p>" \
 	"<p id=\"stale\" style=\"display: none;\">&#x26A0;&#xfe0f; <b>Warning</b>: " \
