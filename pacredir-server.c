@@ -179,8 +179,8 @@ static enum MHD_Result ahc_echo(void * cls,
 
 	/* we want the filename, not the path */
 	basename = uri;
-	while (strstr(basename, "/") != NULL)
-		basename = strstr(basename, "/") + 1;
+	for (const char *tmp; (tmp = strstr(basename, "/"));)
+		basename = tmp + 1;
 
 	/* give static file */
 	for (static_file ** files = static_files; *files; files++) {
