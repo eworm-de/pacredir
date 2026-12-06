@@ -177,20 +177,20 @@ static enum MHD_Result ahc_echo(void * cls,
 		goto response;
 	}
 
+	/* we want the filename, not the path */
+	basename = uri;
+	while (strstr(basename, "/") != NULL)
+		basename = strstr(basename, "/") + 1;
+
 	/* give static file */
 	for (static_file ** files = static_files; *files; files++) {
-		if (strcmp(uri + 1, (*files)->name) != 0)
+		if (strcmp(basename, (*files)->name) != 0)
 			continue;
 
 		http_code = MHD_HTTP_OK;
 		file = *files;
 		goto response;
 	}
-
-	/* we want the filename, not the path */
-	basename = uri;
-	while (strstr(basename, "/") != NULL)
-		basename = strstr(basename, "/") + 1;
 
 	/* always return 'Not Found' for proxied requests */
 	if (MHD_lookup_connection_value(connection, MHD_HEADER_KIND, MHD_HTTP_HEADER_FORWARDED) != NULL ||
