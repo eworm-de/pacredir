@@ -2,17 +2,19 @@
 
 set -e
 
-NAME="${1%.*}"
-EXT="${1#*.}"
+NAME="${1}"
+SHORT="${NAME%.*}"
+EXT="${NAME#*.}"
 SHA1="$(sha1sum "${1}" | cut -d' ' -f1)"
 SIZE="$(stat --format='%s' "${1}")"
 
 cat <<-EOF
-	#ifndef ${NAME^^}_H
-	#define ${NAME^^}_H
+	#ifndef ${SHORT^^}_H
+	#define ${SHORT^^}_H
 	#include "static_file.h"
 	
-	static_file ${NAME} = {
+	static_file ${SHORT} = {
+	  .name = "${NAME}",
 	  .date = "${DATE}",
 	  .mime = MIME_${EXT^^},
 	  .sha1 = "${SHA1}",

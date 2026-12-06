@@ -250,7 +250,7 @@ response:
 			response = MHD_create_response_from_buffer(strlen(page), (void*) page, MHD_RESPMEM_MUST_FREE);
 			ret = MHD_add_response_header(response, "Content-Type", "text/html");
 		} else {
-			write_log(1, LOG_INFO, "Sending static file: %s", uri);
+			write_log(1, LOG_INFO, "Sending static file: %s", file->name);
 			response = MHD_create_response_from_buffer(file->size, file->content, MHD_RESPMEM_PERSISTENT);
 			ret = MHD_add_response_header(response, "ETag", file->sha1);
 			ret = MHD_add_response_header(response, "Last-Modified", file->date);

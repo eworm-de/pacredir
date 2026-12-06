@@ -24,6 +24,7 @@
 #define MIME_PNG "image/png"
 
 typedef struct {
+	char* name;
 	char* date;
 	char* mime;
 	char* sha1;
