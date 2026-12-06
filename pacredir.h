@@ -52,11 +52,20 @@
 
 /* compile time configuration */
 #include "config.h"
-#include "version.h"
 #include "html.h"
+#include "version.h"
+
+/* static files */
 #include "favicon.h"
 #include "script.h"
 #include "style.h"
+
+static_file *static_files[] = {
+	&favicon,
+	&script,
+	&style,
+	NULL
+};
 
 #define DNS_CLASS_IN 1U
 #define DNS_TYPE_PTR 12U

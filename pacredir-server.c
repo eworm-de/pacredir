@@ -177,24 +177,13 @@ static enum MHD_Result ahc_echo(void * cls,
 		goto response;
 	}
 
-	/* give favicon */
-	if (strcmp(uri, "/favicon.png") == 0) {
-		http_code = MHD_HTTP_OK;
-		file = &favicon;
-		goto response;
-	}
+	/* give static file */
+	for (static_file ** files = static_files; *files; files++) {
+		if (strcmp(uri + 1, (*files)->name) != 0)
+			continue;
 
-	/* give script */
-	if (strcmp(uri, "/script.js") == 0) {
 		http_code = MHD_HTTP_OK;
-		file = &script;
-		goto response;
-	}
-
-	/* give style */
-	if (strcmp(uri, "/style.css") == 0) {
-		http_code = MHD_HTTP_OK;
-		file = &style;
+		file = *files;
 		goto response;
 	}
 
