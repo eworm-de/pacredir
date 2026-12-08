@@ -40,16 +40,15 @@
 	"<!DOCTYPE html><html lang=\"en\">" \
 	"<head><title>pacredir status</title>" \
 	"<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">" \
-	"<meta http-equiv=\"refresh\" content=\"30\">" \
 	"<link rel=\"stylesheet\" type=\"text/css\" media=\"all\" href=\"style.css\">" \
 	"<link rel=\"icon\" href=\"favicon.png\" type=\"image/png\">" \
 	"<script src=\"script.js\"></script>" \
 	"</head>" \
-	"<body onload=\"setTimeout(stale, 60000);\">" \
+	"<body onload=\"setInterval(reload, 20000);\">" \
 	"<h1>pacredir status</h1>" \
 	"<p>This is <code>pacredir</code> version <i>" VERSION "</i> running on <i>%s</i>.</p>" \
 	"<p id=\"stale\" style=\"display: none;\">&#x26A0;&#xfe0f; <b>Warning</b>: " \
-	"Refresh failed, you see stale data. Please reload manually!</p>" \
+	"Refresh failed, you see stale data!</p>" \
 	"<p>&#x2139;&#xfe0f; Visit <a href=\"" WEBURL "\">" WEBSITE " &#x2197;&#xfe0f;</a> for documentation.</p>" \
 	"<table>" \
 	"<tr><td>Distribution:</td><td><b>" ID "</b></td></tr>" \
