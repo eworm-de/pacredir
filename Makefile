@@ -18,7 +18,7 @@ CFLAGS_EXTRA	+= $(shell pkg-config --libs --cflags libsystemd)
 CFLAGS_EXTRA	+= $(shell pkg-config --libs --cflags libcurl)
 CFLAGS_EXTRA	+= $(shell pkg-config --libs --cflags libmicrohttpd)
 CFLAGS_EXTRA	+= $(shell pkg-config --libs --cflags iniparser)
-LDFLAGS	+= -Wl,-z,now -Wl,-z,relro -pie
+LDFLAGS	+= -Wl,--as-needed -Wl,-z,now -Wl,-z,relro -pie
 
 # the distribution ID
 ARCH	:= $(shell shopt -u extglob && source /etc/makepkg.conf && echo $$CARCH)
@@ -38,10 +38,10 @@ HTML		= $(MARKDOWN:.md=.html)
 all: pacredir $(HELPERS) $(HTML)
 
 pacredir: pacredir.c pacredir-hosts.c pacredir-interfaces.c pacredir-request.c pacredir-server.c pacredir.h config.h favicon.h html.h script.h style.h version.h
-	$(CC) $< $(CFLAGS) $(CFLAGS_EXTRA) $(LDFLAGS) -o $@
+	$(CC) $< $(LDFLAGS) $(CFLAGS) $(CFLAGS_EXTRA) -o $@
 
 pacserve-announce: pacserve-announce.c pacserve-announce.h config.h version.h
-	$(CC) $< $(CFLAGS) $(CFLAGS_EXTRA) $(LDFLAGS) -o $@
+	$(CC) $< $(LDFLAGS) $(CFLAGS) $(CFLAGS_EXTRA) -o $@
 
 compat/pacserve-announce-avahi: compat/pacserve-announce-avahi.in
 	$(SED) -e "s/%ARCH%/${ARCH}/" -e "s/%ID%/${ID}/" $< > $@
