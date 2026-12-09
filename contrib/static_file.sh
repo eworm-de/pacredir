@@ -58,11 +58,9 @@ cat <<-EOF
 	  .sha1 = "${SHA1}",
 	  .size = ${SIZE},
 	  .content = {
-	EOF
-od -t x1 -A n -v < "${1}" | \
-	sed -e 's/^/    /' \
-	    -e 's/\([0-9a-f]\{2\}\)/0x\1,/g'
-cat <<-EOF
+	$(od -t x1 -A n -v < "${1}" | \
+		sed -e 's/^/    /' \
+		    -e 's/\([0-9a-f]\{2\}\)/0x\1,/g')
 	  }
 	};
 	#endif
