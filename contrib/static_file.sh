@@ -46,6 +46,11 @@ cat <<-EOF
 	#define ${SHORT^^}_H
 	#include "static_file.h"
 	
+	/*     /\     Warning: This file is temporary,
+	 *    /\7\     generated at build time. Do *NOT*
+	 *   /_()_\    edit, it will be overwritten.
+	 */
+	
 	static_file ${SHORT} = {
 	  .name = "${NAME}",
 	  .date = "${DATE}",
