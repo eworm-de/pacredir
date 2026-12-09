@@ -20,8 +20,8 @@ set -e
 NAME="${1}"
 SHORT="${NAME%.*}"
 EXT="${NAME#*.}"
-SHA1="$(sha1sum "${1}" | cut -d' ' -f1)"
-SIZE="$(stat --format='%s' "${1}")"
+SHA1="$(sha1sum "${NAME}" | cut -d' ' -f1)"
+SIZE="$(stat --format='%s' "${NAME}")"
 
 cat <<-EOF
 	/*
@@ -58,7 +58,7 @@ cat <<-EOF
 	  .sha1 = "${SHA1}",
 	  .size = ${SIZE},
 	  .content = {
-	$(od -t x1 -A n -v < "${1}" | \
+	$(od -t x1 -A n -v < "${NAME}" | \
 		sed -e 's/^/    /' \
 		    -e 's/\([0-9a-f]\{2\}\)/0x\1,/g')
 	  }
