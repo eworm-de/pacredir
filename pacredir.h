@@ -67,6 +67,12 @@ static_file *static_files[] = {
 	NULL
 };
 
+typedef enum {
+	FILE_INVALID	= 0,
+	FILE_DB		= 1,
+	FILE_PKG	= 2
+} file_type;
+
 #define DNS_CLASS_IN 1U
 #define DNS_TYPE_PTR 12U
 
@@ -188,15 +194,17 @@ static void free_ignore_patterns(void);
 
 /* from pacredir-request.c */
 /* get_url */
-static char * get_url(const char * hostname, const uint16_t port, const uint8_t dbfile, const char * uri);
+static char * get_url(const char * hostname, const uint16_t port, const file_type file_type, const char * uri);
 /* find_best_redirect */
-static struct request * find_best_redirect(const char * basename, uint8_t dbfile, time_t last_modified);
+static struct request * find_best_redirect(const char * basename, const file_type file_type, time_t last_modified);
 
 /* from pacredir-server.c */
 /* append_string */
 static char * append_string(char * string, const char *format, ...);
 /* status_page */
 static char * status_page(void);
+/*** req_type ***/
+static file_type req_type(const char * name);
 /* ahc_echo */
 static enum MHD_Result ahc_echo(void * cls,
 		struct MHD_Connection * connection,

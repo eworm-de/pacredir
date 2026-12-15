@@ -20,11 +20,21 @@
 #include "pacredir.h"
 
 /*** get_url ***/
-static char * get_url(const char * hostname, const uint16_t port, const uint8_t dbfile, const char * uri) {
+static char * get_url(const char * hostname, const uint16_t port, const file_type file_type, const char * uri) {
 	const char * dir;
 	char * url;
 
-	dir = dbfile ? "db" : "pkg";
+	switch (file_type) {
+		case FILE_INVALID:
+			return NULL;
+		case FILE_DB:
+			dir = "db";
+			break;
+		case FILE_PKG:
+			dir = "pkg";
+			break;
+	}
+
 	url = malloc(11 /* static chars of an url & null char */
 			+ strlen(hostname)
 			+ 5 /* max strlen of decimal 16bit value */
@@ -37,7 +47,7 @@ static char * get_url(const char * hostname, const uint16_t port, const uint8_t 
 }
 
 /*** find_best_redirect ***/
-static struct request * find_best_redirect(const char * basename, uint8_t dbfile, time_t last_modified) {
+static struct request * find_best_redirect(const char * basename, const file_type file_type, time_t last_modified) {
 	struct hosts * hosts_ptr = hosts;
 
 	int req_idx = -1;
@@ -90,7 +100,7 @@ static struct request * find_best_redirect(const char * basename, uint8_t dbfile
 
 		/* prepare request struct */
 		request->host = hosts_ptr;
-		request->url = get_url(request->host->host, request->host->port, dbfile, basename);
+		request->url = get_url(request->host->host, request->host->port, file_type, basename);
 		request->http_code = 0;
 		request->last_modified = 0;
 		request->curl = curl_easy_init();
@@ -216,14 +226,14 @@ static struct request * find_best_redirect(const char * basename, uint8_t dbfile
 				request->host->host, request->time_total, ctime);
 
 		if	/* for db files choose the most recent peer when not too old */
-			((dbfile == 1 && ((request->last_modified > last_modified &&
+			((file_type == FILE_DB && ((request->last_modified > last_modified &&
 					   request->last_modified + 86400 > time(NULL)) ||
 			/* but use a faster peer if available */
 					  (best->url != NULL &&
 					   request->last_modified >= last_modified &&
 					   request->time_total < best_time))) ||
 			/* for packages try to guess the fastest peer */
-			 (dbfile == 0 && request->time_total < best_time)) {
+			 (file_type == FILE_PKG && request->time_total < best_time)) {
 			best_time = request->time_total;
 			if (best != NULL) {
 				free(best->url);
@@ -246,7 +256,7 @@ request_free:
 		if (req_idx < 0)
 			write_log(verbose, LOG_NOTICE, "Currently no peers are available to check for %s.",
 					basename);
-		else if (dbfile > 0)
+		else if (file_type == FILE_DB)
 			write_log(verbose, LOG_NOTICE, "No more recent version of %s found on %d peers.",
 					basename, req_idx + 1);
 		else

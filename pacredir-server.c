@@ -119,6 +119,28 @@ static char * status_page(void) {
 	return page;
 }
 
+/*** req_type ***/
+static file_type req_type(const char * name) {
+	size_t len = strlen(name);
+
+	if (len < 4)
+		return FILE_INVALID;
+
+	if (strcmp(name + len - 3, ".db") == 0)
+		return FILE_DB;
+
+	if (len < 7)
+		return FILE_INVALID;
+
+	if (strcmp(name + len - 6, ".files") == 0)
+		return FILE_DB;
+
+	if (strstr(name, ".pkg.tar"))
+		return FILE_PKG;
+
+	return FILE_INVALID;
+}
+
 /*** ahc_echo ***
  * called whenever a http request is received */
 static enum MHD_Result ahc_echo(void * cls,
@@ -142,7 +164,7 @@ static enum MHD_Result ahc_echo(void * cls,
 	struct tm tm;
 	const char * if_modified_since = NULL;
 	time_t last_modified = 0;
-	uint8_t dbfile = 0;
+	file_type file_type = FILE_INVALID;
 	long http_code = MHD_HTTP_NOT_FOUND;
 
 	/* unexpected method */
@@ -200,12 +222,18 @@ static enum MHD_Result ahc_echo(void * cls,
 		goto response;
 	}
 
-	/* process db file request (*.db and *.files) */
-	if ((strlen(basename) > 3 && strcmp(basename + strlen(basename) - 3, ".db") == 0) ||
-			(strlen(basename) > 6 && strcmp(basename + strlen(basename) - 6, ".files") == 0)) {
-		dbfile = 1;
+	/* what file type is requested? */
+	file_type = req_type(basename);
 
-		/* get timestamp from request */
+	/* always return 'Not Found' for requests with invalid file types */
+	if (file_type == FILE_INVALID) {
+		write_log(1, LOG_WARNING, "Request for '%s' is invalid file type, "
+			"not checking but sending 'Not Found'.", basename);
+		goto response;
+	}
+
+	/* get timestamp from request for db files */
+	if (file_type == FILE_DB) {
 		if ((if_modified_since = MHD_lookup_connection_value(connection,
 				MHD_HEADER_KIND, MHD_HTTP_HEADER_IF_MODIFIED_SINCE))) {
 			if (strptime(if_modified_since, "%a, %d %b %Y %H:%M:%S %Z", &tm) != NULL) {
@@ -215,7 +243,7 @@ static enum MHD_Result ahc_echo(void * cls,
 	}
 
 	/* try to find the best redirect, and count */
-	if ((request = find_best_redirect(basename, dbfile, last_modified)) != NULL) {
+	if ((request = find_best_redirect(basename, file_type, last_modified)) != NULL) {
 		http_code = MHD_HTTP_TEMPORARY_REDIRECT;
 		count_redirect++;
 		content_length += request->content_length;
