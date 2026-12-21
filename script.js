@@ -1,6 +1,6 @@
 /* javascript for pacredir */
 
-/* reload the inner html */
+/* reload the body */
 function reload() {
 	var xhr = new XMLHttpRequest();
 	xhr.onreadystatechange = function() {
@@ -13,7 +13,7 @@ function reload() {
 		}
 
 		var newdoc = new DOMParser().parseFromString(xhr.responseText, "text/html");
-		document.body.innerHTML = newdoc.body.innerHTML;
+		document.body.replaceWith(newdoc.body);
 	};
 
 	xhr.open("GET", "", true);
