@@ -1,5 +1,11 @@
 /* javascript for pacredir */
 
+/* extract body from document */
+function getBody(doc) {
+	var newdoc = new DOMParser().parseFromString(doc, "text/html");
+	return newdoc.body;
+}
+
 /* reload the body */
 function reload() {
 	var xhr = new XMLHttpRequest();
@@ -12,8 +18,7 @@ function reload() {
 			return;
 		}
 
-		var newdoc = new DOMParser().parseFromString(xhr.responseText, "text/html");
-		document.body.replaceWith(newdoc.body);
+		document.body.replaceWith(getBody(xhr.responseText));
 	};
 
 	xhr.open("GET", "", true);
