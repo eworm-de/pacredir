@@ -44,7 +44,7 @@
 	"<link rel=\"icon\" href=\"favicon.png\" type=\"image/png\">" \
 	"<script src=\"script.js\"></script>" \
 	"</head>" \
-	"<body onload=\"setInterval(reload, 20000);\">" \
+	"<body onload=\"setInterval(reload, 20000);\" onfocus=\"reload();\">" \
 	"<input id=\"version\"type=\"hidden\" value=\"" VERSION "\">" \
 	"<h1>pacredir status</h1>" \
 	"<p>This is <code>pacredir</code> version <i>" VERSION "</i> running on <i>%s</i>.</p>" \
