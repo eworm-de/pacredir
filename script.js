@@ -13,6 +13,9 @@ function getVersion() {
 
 /* reload the body */
 function reload() {
+	if (document.hidden == true)
+		return;
+
 	var version = getVersion();
 
 	var xhr = new XMLHttpRequest();
