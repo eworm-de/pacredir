@@ -6,8 +6,15 @@ function getBody(doc) {
 	return newdoc.body;
 }
 
+/* get version */
+function getVersion() {
+	return document.getElementById('version').value;
+}
+
 /* reload the body */
 function reload() {
+	var version = getVersion();
+
 	var xhr = new XMLHttpRequest();
 	xhr.onreadystatechange = function() {
 		if (xhr.readyState < 4)
@@ -19,6 +26,9 @@ function reload() {
 		}
 
 		document.body.replaceWith(getBody(xhr.responseText));
+
+		if (getVersion() != version)
+			window.location.reload();
 	};
 
 	xhr.open("GET", "", true);

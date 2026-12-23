@@ -45,6 +45,7 @@
 	"<script src=\"script.js\"></script>" \
 	"</head>" \
 	"<body onload=\"setInterval(reload, 20000);\">" \
+	"<input id=\"version\"type=\"hidden\" value=\"" VERSION "\">" \
 	"<h1>pacredir status</h1>" \
 	"<p>This is <code>pacredir</code> version <i>" VERSION "</i> running on <i>%s</i>.</p>" \
 	"<p id=\"stale\" style=\"display: none;\">&#x26A0;&#xfe0f; <b>Warning</b>: " \
