@@ -3,7 +3,7 @@
 /* extract body from document */
 function getBody(doc) {
 	var newdoc = new DOMParser().parseFromString(doc, "text/html");
-	return newdoc.body;
+	return newdoc.body.innerHTML;
 }
 
 /* get version */
@@ -25,7 +25,7 @@ function reload() {
 			return;
 		}
 
-		document.body.replaceWith(getBody(xhr.responseText));
+		document.body.innerHTML = getBody(xhr.responseText);
 
 		if (getVersion() != version)
 			window.location.reload();
