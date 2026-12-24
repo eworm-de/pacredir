@@ -13,7 +13,7 @@ function getVersion() {
 
 /* reload the body */
 function reload() {
-	if (document.hasFocus() == false)
+	if (document.hidden == true)
 		return;
 
 	var version = getVersion();
