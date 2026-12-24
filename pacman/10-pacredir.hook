@@ -6,4 +6,4 @@ Target = pacredir
 [Action]
 Description = Marking pacredir for restart...
 When = PostTransaction
-Exec = /bin/sh -c 'for SERVICE in pacredir.service pacserve-announce.service; do systemctl set-property --runtime "${SERVICE}" Markers=needs-restart; done'
+Exec = /usr/share/libalpm/scripts/systemd-hook mark-needs-restart pacredir.service pacserve-announce.service
