@@ -37,6 +37,7 @@ unsigned int count_redirect = 0, count_not_found = 0;
 long content_length = 0;
 
 /* include more code */
+#include "pacredir-dns-sd.c"
 #include "pacredir-hosts.c"
 #include "pacredir-interfaces.c"
 #include "pacredir-request.c"

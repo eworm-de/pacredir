@@ -160,7 +160,7 @@ struct request {
 	char errbuf[CURL_ERROR_SIZE];
 };
 
-/* from pacredir-hosts.c */
+/* from pacredir-dns-sd.c */
 /* get_name */
 static size_t get_name(const uint8_t* rr_ptr, char* name);
 /* process_reply_record */
@@ -169,6 +169,8 @@ static char* process_reply_record(const void *rr, size_t sz);
 static void update_hosts(void);
 /* update_hosts_on_interface */
 static void update_hosts_on_interface(sd_bus *bus, const unsigned int if_index, const char *if_name);
+
+/* from pacredir-hosts.c */
 /* add_host */
 static struct hosts * add_host(const char * host, const uint16_t port, const uint8_t mdns);
 /* reset_hosts */
