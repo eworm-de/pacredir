@@ -170,6 +170,20 @@ static void update_hosts(void);
 /* update_hosts_on_interface */
 static void update_hosts_on_interface(sd_bus *bus, const unsigned int if_index, const char *if_name);
 
+/* from pacredir-general.c */
+/* write_log */
+static int write_log(uint8_t show, uint8_t priority, const char *format, ...);
+/* human_readable_num */
+static void human_readable_num(char * buffer, size_t len, const long number);
+/* dump state */
+static void dump_state(void);
+/* sig_callback */
+static void sig_callback(int signal);
+/* sighup_callback */
+static void sighup_callback(int signal);
+/* sigusr_callback */
+static void sigusr_callback(int signal);
+
 /* from pacredir-hosts.c */
 /* add_host */
 static struct hosts * add_host(const char * host, const uint16_t port, const uint8_t mdns);
@@ -216,18 +230,5 @@ static enum MHD_Result ahc_echo(void * cls,
 		const char * upload_data,
 		size_t * upload_data_size,
 		void ** ptr);
-
-/* write_log */
-static int write_log(uint8_t show, uint8_t priority, const char *format, ...);
-/* human_readable_num */
-static void human_readable_num(char * buffer, size_t len, const long number);
-/* dump state */
-static void dump_state(void);
-/* sig_callback */
-static void sig_callback(int signal);
-/* sighup_callback */
-static void sighup_callback(int signal);
-/* sigusr_callback */
-static void sigusr_callback(int signal);
 
 #endif /* _PACREDIR_H */
