@@ -20,6 +20,18 @@
 #include "pacredir.h"
 #include "pacredir-server.h"
 
+/* static files */
+#include "favicon.h"
+#include "script.h"
+#include "style.h"
+
+static_file *static_files[] = {
+	&favicon,
+	&script,
+	&style,
+	NULL
+};
+
 /* append_string */
 static char * append_string(char * string, const char *format, ...) {
 	va_list args;

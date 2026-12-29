@@ -54,18 +54,6 @@
 #include "config.h"
 #include "version.h"
 
-/* static files */
-#include "favicon.h"
-#include "script.h"
-#include "style.h"
-
-static_file *static_files[] = {
-	&favicon,
-	&script,
-	&style,
-	NULL
-};
-
 typedef enum {
 	FILE_INVALID	= 0,
 	FILE_DB		= 1,
