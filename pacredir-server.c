@@ -18,6 +18,7 @@
 
 /* define structs and functions */
 #include "pacredir.h"
+#include "pacredir-server.h"
 
 /* append_string */
 static char * append_string(char * string, const char *format, ...) {

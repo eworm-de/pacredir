@@ -16,8 +16,8 @@
  *
  */
 
-#ifndef _HTML_H
-#define _HTML_H
+#ifndef _PACREDIR_SERVER_H
+#define _PACREDIR_SERVER_H
 
 /* This is used for default documents. Usually you will not see this anyway. */
 #define PAGE307 \
@@ -110,4 +110,4 @@
 	"Copyright &copy; 2013-2026 Christian Hesse &lt;mail@eworm.de&gt;</p>" \
 	"</body></html>\n"
 
-#endif /* _HTML_H */
+#endif /* _PACREDIR_SERVER_H */

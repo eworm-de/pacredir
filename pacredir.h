@@ -52,7 +52,6 @@
 
 /* compile time configuration */
 #include "config.h"
-#include "html.h"
 #include "version.h"
 
 /* static files */
