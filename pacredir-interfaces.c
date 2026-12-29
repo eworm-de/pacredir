@@ -134,6 +134,7 @@ static struct patterns * add_ignore_pattern(const char * pattern) {
 /*** update_interfaces ***/
 static void update_interfaces(void) {
 	struct if_nameindex *if_nidxs, *intf;
+	struct interfaces *interfaces_ptr = interfaces;
 	int sock;
 
 	if ((if_nidxs = if_nameindex()) == NULL) {
@@ -144,6 +145,11 @@ static void update_interfaces(void) {
 	if ((sock = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
 		write_log(1, LOG_ERR, "Failed to open control socket.");
 		return;
+	}
+
+	while (interfaces_ptr->interface != NULL) {
+		interfaces_ptr->ifindex = if_nametoindex(interfaces_ptr->interface);
+		interfaces_ptr = interfaces_ptr->next;
 	}
 
 	for (intf = if_nidxs; intf->if_index != 0 || intf->if_name != NULL; intf++) {
