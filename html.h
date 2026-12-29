@@ -38,7 +38,7 @@
 
 #define STATUS_HEAD \
 	"<!DOCTYPE html><html lang=\"en\">" \
-	"<head><title>pacredir status</title>" \
+	"<head><title>pacredir status - %s</title>" \
 	"<meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\">" \
 	"<link rel=\"stylesheet\" type=\"text/css\" media=\"all\" href=\"style.css\">" \
 	"<link rel=\"icon\" href=\"favicon.png\" type=\"image/png\">" \

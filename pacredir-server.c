@@ -70,7 +70,7 @@ static char * status_page(void) {
 
 	gethostname(hostname, HOST_NAME_MAX);
 	human_readable_num(savings, sizeof(savings), content_length);
-	page = append_string(page, STATUS_HEAD, hostname, count_redirect,
+	page = append_string(page, STATUS_HEAD, hostname, hostname, count_redirect,
 		savings, count_not_found, overall);
 
 	page = append_string(page, STATUS_INT_HEAD);
