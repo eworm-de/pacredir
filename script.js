@@ -37,3 +37,12 @@ function reload() {
 	xhr.open("GET", "", true);
 	xhr.send(null);
 }
+
+/* add event listener for visibility change and set interval */
+function init() {
+	document.addEventListener("visibilitychange", function() {
+		reload();
+	});
+
+	setInterval(reload, 20000);
+}
