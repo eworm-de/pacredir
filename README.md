@@ -98,7 +98,30 @@ file for that url is installed, so your desktop environment has a shortcut.
 
 The instance is listening on `localhost` only. To access it from a different
 host you need to proxy (for example reverse proxy with `nginx`) or tunnel
-it. The latter can be used ad hoc, for example with `ssh` local forwarding:
+it.
+
+#### Proxy with `nginx`
+
+Use a configuration snippet like this in `nginx` to proxy:
+
+    location /pacredir/ {
+        auth_basic              "Restricted Area";
+        auth_basic_user_file    pacredir.htpasswd;
+    
+        proxy_pass              http://127.0.0.1:7077/;
+    }
+
+Create it as `pacredir.conf`, then create the password file with `htpasswd`
+and finally include the snippet in other configuration. Point your browser
+to something like `https://example.com/pacredir/`.
+
+Comment or remove the lines regarding authentication to remove all
+restrictions, but keep in mind this may make sensitive information available
+to others.
+
+#### Tunnel
+
+Tunneling can be used ad hoc, for example with `ssh` local forwarding:
 
     ssh -L 17077:localhost:7077 host
 
