@@ -90,7 +90,9 @@ To get a better idea what happens in the background have a look at
 ### Status page
 
 A simple status page is available when `pacredir` is running. Just point
-your browser to [your local instance](http://localhost:7077/).
+your browser to [your local instance](http://localhost:7077/). A desktop
+file for that url is installed, so your desktop environment has a shortcut.
+
 
 ![status page](README.d/status-page.png)
 
@@ -100,8 +102,7 @@ it. The latter can be used ad hoc, for example with `ssh` local forwarding:
 
     ssh -L 17077:localhost:7077 host
 
-Then point your browser to `http://localhost:17077/`. A desktop file for
-that url is installed, so your desktop environment has a shortcut.
+Then point your browser to `http://localhost:17077/`.
 
 ### Databases from cache server
 
