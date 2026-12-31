@@ -271,7 +271,9 @@ response:
 	/* give response */
 	if (http_code == MHD_HTTP_TEMPORARY_REDIRECT) {
 		write_log(1, LOG_NOTICE, "Redirecting to %s: %s", request->host->host, request->url);
+		pthread_mutex_lock(&request->host->lock);
 		request->host->redir++;
+		pthread_mutex_unlock(&request->host->lock);
 		page = malloc(strlen(PAGE307) + strlen(request->url) + strlen(basename) + 1);
 		sprintf(page, PAGE307, request->url, basename);
 		response = MHD_create_response_from_buffer(strlen(page), (void*) page, MHD_RESPMEM_MUST_FREE);

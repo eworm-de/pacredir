@@ -85,6 +85,7 @@ new:
 	hosts_ptr->badcount = 0;
 	hosts_ptr->finds = 0;
 	hosts_ptr->redir = 0;
+	pthread_mutex_init(&hosts_ptr->lock, NULL);
 
 update:
 	hosts_ptr->online = 1;
@@ -112,6 +113,7 @@ static void free_hosts(void) {
 		previous = hosts;
 		hosts = hosts->next;
 		free(previous->host);
+		pthread_mutex_destroy(&previous->lock);
 		free(previous);
 	}
 	free(hosts);

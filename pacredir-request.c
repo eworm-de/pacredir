@@ -176,13 +176,17 @@ static struct request * find_best_redirect(const char * basename, const file_typ
 			write_log(1, LOG_WARNING, "Could not connect to peer %s on port %d: %s",
 				request->host->host, request->host->port,
 				*request->errbuf != 0 ? request->errbuf : curl_easy_strerror(msg->data.result));
+			pthread_mutex_lock(&request->host->lock);
 			request->host->badtime = tv.tv_sec;
 			request->host->badcount++;
+			pthread_mutex_unlock(&request->host->lock);
 			goto request_free;
 		}
 
+		pthread_mutex_lock(&request->host->lock);
 		request->host->badtime = 0;
 		request->host->badcount = 0;
+		pthread_mutex_unlock(&request->host->lock);
 
 		/* get http status code */
 		if ((res = curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &(request->http_code))) != CURLE_OK) {
@@ -217,7 +221,9 @@ static struct request * find_best_redirect(const char * basename, const file_typ
 		}
 
 		/* found the file! */
+		pthread_mutex_lock(&request->host->lock);
 		request->host->finds++;
+		pthread_mutex_unlock(&request->host->lock);
 		/* write the time to buffer ctime, then strip the line break */
 		ctime_r(&request->last_modified, ctime);
 		ctime[strlen(ctime) - 1] = '\0';

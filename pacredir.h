@@ -100,6 +100,8 @@ struct hosts {
 	unsigned int finds;
 	/* count redirects */
 	unsigned int redir;
+	/* mutex lock */
+	pthread_mutex_t lock;
 	/* pointer to next struct element */
 	struct hosts * next;
 };
