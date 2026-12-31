@@ -35,6 +35,7 @@ static struct patterns * ignore_patterns = NULL;
 static uint8_t quit = 0, systemd = 0, update = 0, verbose = 0;
 static unsigned int count_redirect = 0, count_not_found = 0;
 static long content_length = 0;
+static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 
 /* include more code */
 #include "pacredir-dns-sd.c"

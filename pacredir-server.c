@@ -256,13 +256,16 @@ static enum MHD_Result ahc_echo(void * cls,
 	}
 
 	/* try to find the best redirect, and count */
-	if ((request = find_best_redirect(basename, file_type, last_modified)) != NULL) {
+	request = find_best_redirect(basename, file_type, last_modified);
+	pthread_mutex_lock(&lock);
+	if (request != NULL) {
 		http_code = MHD_HTTP_TEMPORARY_REDIRECT;
 		count_redirect++;
 		content_length += request->content_length;
 	} else {
 		count_not_found++;
 	}
+	pthread_mutex_unlock(&lock);
 
 response:
 	/* give response */
