@@ -29,12 +29,12 @@ const static struct option options_long[] = {
 };
 
 /* global variables */
-struct hosts * hosts = NULL;
-struct interfaces * interfaces = NULL;
-struct patterns * ignore_patterns = NULL;
-uint8_t quit = 0, systemd = 0, update = 0, verbose = 0;
-unsigned int count_redirect = 0, count_not_found = 0;
-long content_length = 0;
+static struct hosts * hosts = NULL;
+static struct interfaces * interfaces = NULL;
+static struct patterns * ignore_patterns = NULL;
+static uint8_t quit = 0, systemd = 0, update = 0, verbose = 0;
+static unsigned int count_redirect = 0, count_not_found = 0;
+static long content_length = 0;
 
 /* include more code */
 #include "pacredir-dns-sd.c"
