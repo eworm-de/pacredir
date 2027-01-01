@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# (C) 2013-2026 by Christian Hesse <mail@eworm.de>
+# (C) 2013-2027 by Christian Hesse <mail@eworm.de>
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -25,7 +25,7 @@ SIZE="$(stat --format='%s' "${NAME}")"
 
 cat <<-EOF
 	/*
-	 * (C) 2013-2026 by Christian Hesse <mail@eworm.de>
+	 * (C) 2013-2027 by Christian Hesse <mail@eworm.de>
 	 *
 	 * This program is free software: you can redistribute it and/or modify
 	 * it under the terms of the GNU General Public License as published by

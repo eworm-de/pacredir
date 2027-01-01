@@ -1,5 +1,5 @@
 /*
- * (C) 2013-2026 by Christian Hesse <mail@eworm.de>
+ * (C) 2013-2027 by Christian Hesse <mail@eworm.de>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -107,7 +107,7 @@
 
 #define STATUS_FOOT \
 	"<p class=\"foot\">" PROGNAME " v" VERSION " (built: " __DATE__ ", " __TIME__ ")<br>" \
-	"Copyright &copy; 2013-2026 Christian Hesse &lt;mail@eworm.de&gt;</p>" \
+	"Copyright &copy; 2013-2027 Christian Hesse &lt;mail@eworm.de&gt;</p>" \
 	"</body></html>\n"
 
 #endif /* _PACREDIR_SERVER_H */
